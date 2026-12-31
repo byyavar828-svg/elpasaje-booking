@@ -4,20 +4,20 @@
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>BACKSTAGECL — Presskits 8 Págs &amp; Webs Booking 24/7 para Artistas y DJs</title>
-<meta name="description" content="Presskits PDF de alto nivel y Webs Booking 24/7 con reproductor real de temas/sets y botón de WhatsApp para artistas, DJs y productores en Chile. Precio de lanzamiento 2027." />
-<meta name="theme-color" content="#08080A" />
+<meta name="description" content="Presskits PDF nivel DJ NEMJ y DJ TRAKE + Web Booking 24/7 con música en vivo, monitoreo de métricas y WhatsApp directo. Oferta de lanzamiento 2027." />
+<meta name="theme-color" content="#070709" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@600;700&family=Space+Grotesk:wght@700&display=swap" rel="stylesheet" />
 <style>
   :root {
-    --bg: #08080A;
+    --bg: #070709;
     --surface: #111116;
-    --surface-2: #17171F;
-    --border: rgba(217, 195, 169, 0.16);
+    --surface-2: #181821;
+    --border: rgba(244, 241, 234, 0.14);
     --border-strong: rgba(217, 195, 169, 0.34);
     --red: #E63946;
-    --red-hover: #F24653;
+    --red-hover: #F54452;
     --champagne: #D9C3A9;
     --bone: #F4F1EA;
     --muted: rgba(244, 241, 234, 0.72);
@@ -30,139 +30,150 @@
     background: var(--bg);
     color: var(--bone);
     font-family: 'Inter', system-ui, sans-serif;
-    line-height: 1.5;
+    line-height: 1.48;
     -webkit-font-smoothing: antialiased;
   }
 
-  /* Offer Launch Banner */
+  /* Launch Offer Banner */
   .promo-bar {
-    background: linear-gradient(90deg, #9B1622 0%, #E63946 50%, #9B1622 100%);
-    color: #fff; text-align: center; padding: 9px 16px;
-    font-family: 'JetBrains Mono', monospace; font-size: 11.5px; font-weight: 700;
+    background: linear-gradient(90deg, #99131F 0%, #E63946 50%, #99131F 100%);
+    color: #fff; text-align: center; padding: 10px 16px;
+    font-family: 'JetBrains Mono', monospace; font-size: 12px; font-weight: 700;
     letter-spacing: 0.08em;
   }
 
   /* Navbar */
   .nav {
     position: sticky; top: 0; z-index: 50;
-    background: rgba(8, 8, 10, 0.88); backdrop-filter: blur(14px);
+    background: rgba(7, 7, 9, 0.9); backdrop-filter: blur(14px);
     border-bottom: 1px solid var(--border);
   }
   .nav-inner {
-    max-width: 1120px; margin: 0 auto; padding: 12px 18px;
+    max-width: 1140px; margin: 0 auto; padding: 13px 18px;
     display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;
   }
   .logo {
-    font-family: 'Cinzel', 'Space Grotesk', serif; font-size: 20px; font-weight: 700;
-    letter-spacing: 0.1em; color: var(--champagne); text-decoration: none;
+    font-family: 'Space Grotesk', sans-serif; font-size: 21px; font-weight: 700;
+    letter-spacing: 0.08em; color: #fff; text-decoration: none;
     display: inline-flex; align-items: center; gap: 9px;
   }
+  .logo span { color: var(--red); }
   .logo-dot { width: 9px; height: 9px; border-radius: 999px; background: var(--red); box-shadow: 0 0 14px var(--red); }
   .nav-links { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
   .nav-a {
     color: var(--muted); text-decoration: none; font-family: 'JetBrains Mono', monospace;
-    font-size: 11.5px; font-weight: 700; padding: 7px 11px; border-radius: 8px; letter-spacing: 0.05em;
+    font-size: 11.5px; font-weight: 700; padding: 7px 11px; border-radius: 8px; letter-spacing: 0.06em;
   }
-  .nav-a:hover { color: var(--bone); background: rgba(255,255,255,0.05); }
+  .nav-a:hover { color: #fff; background: rgba(255,255,255,0.06); }
 
   .btn {
     display: inline-flex; align-items: center; justify-content: center; gap: 8px;
-    padding: 12px 20px; border-radius: 10px; font-family: 'Space Grotesk', sans-serif;
-    font-size: 14px; font-weight: 700; text-decoration: none; cursor: pointer;
-    border: 1px solid var(--border-strong); background: var(--surface-2); color: var(--bone);
-    transition: transform 0.15s ease, background 0.15s ease;
+    padding: 13px 22px; border-radius: 10px; font-family: 'Space Grotesk', sans-serif;
+    font-size: 14.5px; font-weight: 700; text-decoration: none; cursor: pointer;
+    border: 1px solid var(--border-strong); background: var(--surface-2); color: #fff;
+    transition: transform 0.14s ease, background 0.14s ease;
   }
-  .btn:hover { transform: translateY(-1px); background: #22222D; }
-  .btn-red { background: var(--red); border-color: var(--red); color: #fff; box-shadow: 0 10px 30px rgba(230,57,70,0.32); }
+  .btn:hover { transform: translateY(-1px); background: #232330; }
+  .btn-red { background: var(--red); border-color: var(--red); color: #fff; box-shadow: 0 10px 30px rgba(230,57,70,0.36); }
   .btn-red:hover { background: var(--red-hover); }
-  .btn-wa { background: linear-gradient(135deg, #25D366, #16A34A); border-color: #25D366; color: #03150A; box-shadow: 0 10px 28px rgba(37,211,102,0.28); }
-  .btn-bone { background: var(--bone); border-color: var(--bone); color: #08080A; }
-  .btn-sm { padding: 8px 14px; font-size: 12.5px; }
+  .btn-wa { background: linear-gradient(135deg, #25D366, #16A34A); border-color: #25D366; color: #03150A; box-shadow: 0 10px 28px rgba(37,211,102,0.3); }
+  .btn-bone { background: var(--bone); border-color: var(--bone); color: #070709; }
+  .btn-sm { padding: 9px 15px; font-size: 13px; }
 
-  .wrap { max-width: 1120px; margin: 0 auto; padding: 0 18px; }
+  .wrap { max-width: 1140px; margin: 0 auto; padding: 0 18px; }
 
   /* Hero */
   .hero {
-    padding: 54px 0 46px;
+    padding: 50px 0 44px;
     background:
-      radial-gradient(circle at 75% 8%, rgba(168, 22, 36, 0.34) 0%, transparent 48%),
-      radial-gradient(circle at 18% 60%, rgba(217, 195, 169, 0.07) 0%, transparent 42%);
+      radial-gradient(circle at 75% 8%, rgba(230, 57, 70, 0.28) 0%, transparent 46%),
+      radial-gradient(circle at 15% 65%, rgba(217, 195, 169, 0.06) 0%, transparent 42%);
   }
-  .hero-grid { display: grid; grid-template-columns: 1.05fr 0.95fr; gap: 32px; align-items: center; }
+  .hero-grid { display: grid; grid-template-columns: 1.05fr 0.95fr; gap: 34px; align-items: center; }
   .kicker {
-    display: inline-block; font-family: 'JetBrains Mono', monospace; font-size: 11px; font-weight: 700;
-    letter-spacing: 0.16em; color: var(--red); text-transform: uppercase;
+    display: inline-block; font-family: 'JetBrains Mono', monospace; font-size: 11.5px; font-weight: 700;
+    letter-spacing: 0.15em; color: var(--red); text-transform: uppercase;
   }
   .hero h1 {
-    font-family: 'Cinzel', Georgia, serif; font-size: clamp(34px, 4.8vw, 56px);
-    line-height: 1.04; color: var(--champagne); margin: 14px 0; letter-spacing: 0.03em;
+    font-family: 'Space Grotesk', sans-serif; font-weight: 700;
+    font-size: clamp(36px, 5.2vw, 62px);
+    line-height: 0.99; letter-spacing: -0.03em; color: #fff; margin: 14px 0 16px;
   }
-  .hero h1 em { font-family: 'Instrument Serif', serif; font-style: italic; color: var(--bone); font-weight: 400; }
-  .hero-p { font-size: 16px; color: var(--muted); max-width: 520px; margin-bottom: 24px; }
+  .hero h1 em { font-family: 'Instrument Serif', serif; font-style: italic; color: var(--champagne); font-weight: 400; }
+  .hero-p { font-size: 16.5px; color: var(--muted); max-width: 510px; margin-bottom: 24px; font-weight: 500; }
   .hero-cta { display: flex; gap: 10px; flex-wrap: wrap; }
-  .trust-pills { display: flex; gap: 14px; flex-wrap: wrap; margin-top: 20px; font-family: 'JetBrains Mono', monospace; font-size: 11px; color: var(--champagne); }
+  .trust-pills {
+    display: flex; gap: 14px; flex-wrap: wrap; margin-top: 22px;
+    font-family: 'JetBrains Mono', monospace; font-size: 11.5px; color: var(--champagne); font-weight: 700;
+  }
 
-  /* Live Interactive Phone Showcase */
+  /* Live Phone Demo */
   .phone-showcase { display: flex; flex-direction: column; align-items: center; gap: 12px; }
   .phone-frame {
     width: 100%; max-width: 390px; background: #0C0C10;
     border: 4px solid #2A2A35; border-radius: 38px; padding: 11px;
-    box-shadow: 0 32px 90px rgba(0,0,0,0.85), 0 0 50px rgba(230,57,70,0.16);
+    box-shadow: 0 32px 90px rgba(0,0,0,0.88), 0 0 54px rgba(230,57,70,0.18);
   }
   .phone-notch { width: 96px; height: 20px; border-radius: 999px; background: #000; margin: 0 auto 10px; }
-  .phone-iframe { width: 100%; height: 610px; border: none; border-radius: 26px; background: #08080A; display: block; }
-  .demo-hint { font-family: 'JetBrains Mono', monospace; font-size: 11px; color: var(--champagne); text-align: center; }
+  .phone-iframe { width: 100%; height: 615px; border: none; border-radius: 26px; background: #08080A; display: block; }
+  .demo-hint { font-family: 'JetBrains Mono', monospace; font-size: 11.5px; color: var(--champagne); text-align: center; }
 
   /* Sections */
   section { padding: 66px 0; border-top: 1px solid var(--border); }
-  .sec-head { text-align: center; max-width: 680px; margin: 0 auto 38px; }
-  .sec-head h2 { font-family: 'Cinzel', Georgia, serif; font-size: clamp(26px, 3.6vw, 40px); color: var(--champagne); margin-top: 8px; }
-  .sec-head p { color: var(--muted); font-size: 14.5px; margin-top: 8px; }
+  .sec-head { text-align: center; max-width: 700px; margin: 0 auto 38px; }
+  .sec-head h2 {
+    font-family: 'Space Grotesk', sans-serif; font-weight: 700;
+    font-size: clamp(28px, 4vw, 44px); letter-spacing: -0.025em; color: #fff; margin-top: 8px; line-height: 1.06;
+  }
+  .sec-head p { color: var(--muted); font-size: 15px; margin-top: 10px; }
 
-  /* Portfolio Grid */
-  .grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
-  .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
+  /* Real Cover Portfolio Grid */
+  .port-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
   .port-card {
     background: var(--surface); border: 1px solid var(--border); border-radius: 16px;
-    overflow: hidden; display: flex; flex-direction: column; transition: border-color 0.16s ease, transform 0.16s ease;
+    overflow: hidden; display: flex; flex-direction: column;
+    transition: border-color 0.16s ease, transform 0.16s ease;
   }
-  .port-card:hover { border-color: var(--border-strong); transform: translateY(-2px); }
-  .port-banner {
-    height: 150px; padding: 18px; display: flex; flex-direction: column; justify-content: space-between;
-    position: relative; overflow: hidden;
+  .port-card:hover { border-color: var(--red); transform: translateY(-3px); }
+  .port-cover-wrap {
+    position: relative; width: 100%; aspect-ratio: 3 / 4; overflow: hidden;
+    background: #0B0B0F; border-bottom: 1px solid var(--border);
   }
-  .port-nemj { background: radial-gradient(circle at 80% 20%, rgba(230,57,70,0.45), #0B0B0E 70%); border-bottom: 1px solid rgba(217,195,169,0.2); }
-  .port-trake { background: radial-gradient(circle at 80% 20%, rgba(34,197,94,0.38), #07120B 70%); border-bottom: 1px solid rgba(34,197,94,0.25); }
-  .port-sariel { background: radial-gradient(circle at 80% 20%, rgba(230,57,70,0.38), #0B0B0E 70%); border-bottom: 1px solid rgba(217,195,169,0.2); }
-  .port-tag { font-family: 'JetBrains Mono', monospace; font-size: 10px; font-weight: 700; letter-spacing: 0.14em; color: var(--champagne); }
-  .port-title { font-family: 'Cinzel', serif; font-size: 26px; color: #fff; letter-spacing: 0.06em; }
-  .port-body { padding: 18px; display: flex; flex-direction: column; gap: 10px; flex: 1; }
-  .port-body p { font-size: 13.5px; color: var(--muted); }
+  .port-cover-img { width: 100%; height: 100%; object-fit: cover; object-position: center top; display: block; transition: transform 0.3s ease; }
+  .port-card:hover .port-cover-img { transform: scale(1.03); }
+  .port-pill {
+    position: absolute; top: 12px; left: 12px; padding: 5px 10px; border-radius: 999px;
+    background: rgba(7,7,9,0.86); border: 1px solid rgba(255,255,255,0.22);
+    font-family: 'JetBrains Mono', monospace; font-size: 10px; font-weight: 700; color: #fff; letter-spacing: 0.08em;
+  }
+  .port-body { padding: 16px 18px 18px; display: flex; flex-direction: column; gap: 8px; flex: 1; }
+  .port-name { font-family: 'Space Grotesk', sans-serif; font-size: 21px; font-weight: 700; color: #fff; }
+  .port-sub { font-size: 13px; color: var(--muted); }
   .port-foot { margin-top: auto; padding-top: 8px; display: flex; gap: 8px; }
 
-  /* Pricing Cards */
+  /* Pricing */
   .grid-4 { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
   .plan-card {
     background: var(--surface); border: 1px solid var(--border); border-radius: 16px;
-    padding: 22px 18px; display: flex; flex-direction: column; gap: 10px; position: relative;
+    padding: 22px 18px; display: flex; flex-direction: column; gap: 10px;
   }
   .plan-card.hot {
     border-color: var(--red);
-    background: linear-gradient(180deg, rgba(230,57,70,0.14), var(--surface) 45%);
-    box-shadow: 0 20px 60px rgba(230,57,70,0.14);
+    background: linear-gradient(180deg, rgba(230,57,70,0.16), var(--surface) 44%);
+    box-shadow: 0 20px 60px rgba(230,57,70,0.16);
   }
   .plan-badge {
     font-family: 'JetBrains Mono', monospace; font-size: 10px; font-weight: 700;
-    letter-spacing: 0.12em; color: var(--champagne); width: fit-content;
+    letter-spacing: 0.1em; color: var(--champagne); width: fit-content;
     padding: 4px 9px; border-radius: 999px; border: 1px solid var(--border-strong);
   }
   .plan-card.hot .plan-badge { background: var(--red); border-color: var(--red); color: #fff; }
-  .plan-name { font-family: 'Space Grotesk', sans-serif; font-size: 19px; font-weight: 700; line-height: 1.2; margin-top: 4px; }
+  .plan-name { font-family: 'Space Grotesk', sans-serif; font-size: 19px; font-weight: 700; line-height: 1.18; color: #fff; }
   .price-old { font-family: 'JetBrains Mono', monospace; font-size: 13px; color: rgba(244,241,234,0.45); text-decoration: line-through; }
-  .price-now { font-family: 'Space Grotesk', sans-serif; font-size: 32px; font-weight: 700; color: #fff; line-height: 1.05; }
-  .price-now span { font-size: 13px; color: var(--champagne); font-weight: 500; }
-  .plan-list { list-style: none; display: flex; flex-direction: column; gap: 7px; font-size: 13px; color: rgba(244,241,234,0.84); margin: 8px 0 14px; }
-  .plan-list li::before { content: '✓ '; color: var(--green); font-weight: 700; }
+  .price-now { font-family: 'Space Grotesk', sans-serif; font-size: 34px; font-weight: 700; color: #fff; line-height: 1.02; letter-spacing: -0.02em; }
+  .price-now span { font-size: 13px; color: var(--champagne); font-weight: 600; }
+  .plan-list { list-style: none; display: flex; flex-direction: column; gap: 8px; font-size: 13px; color: rgba(244,241,234,0.88); margin: 8px 0 14px; }
+  .plan-list li::before { content: '✓ '; color: var(--green); font-weight: 800; }
 
   /* Order Form */
   .form-box {
@@ -172,10 +183,10 @@
   .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
   .field { display: flex; flex-direction: column; gap: 6px; }
   .field.full { grid-column: 1 / -1; }
-  .field label { font-family: 'JetBrains Mono', monospace; font-size: 11px; color: var(--champagne); letter-spacing: 0.06em; }
+  .field label { font-family: 'JetBrains Mono', monospace; font-size: 11px; color: var(--champagne); letter-spacing: 0.06em; font-weight: 700; }
   .field input, .field select, .field textarea {
-    width: 100%; background: #0A0A0E; border: 1px solid var(--border);
-    border-radius: 10px; padding: 11px 13px; color: #fff; font-family: 'Inter', sans-serif; font-size: 14px;
+    width: 100%; background: #09090D; border: 1px solid var(--border);
+    border-radius: 10px; padding: 12px 13px; color: #fff; font-family: 'Inter', sans-serif; font-size: 14px;
   }
   .field input:focus, .field select:focus, .field textarea:focus { outline: none; border-color: var(--red); }
   .form-success {
@@ -185,13 +196,12 @@
   }
   .form-success.show { display: block; }
 
-  /* Floating WhatsApp */
   .wa-float {
     position: fixed; right: 16px; bottom: 16px; z-index: 60;
     display: inline-flex; align-items: center; gap: 8px; padding: 12px 18px; border-radius: 999px;
     background: linear-gradient(135deg, #25D366, #16A34A); color: #03150A;
     font-family: 'Space Grotesk', sans-serif; font-size: 13px; font-weight: 700; text-decoration: none;
-    box-shadow: 0 12px 34px rgba(37,211,102,0.42);
+    box-shadow: 0 12px 34px rgba(37,211,102,0.45);
   }
 
   footer {
@@ -203,12 +213,12 @@
   @media (max-width: 980px) {
     .hero-grid { grid-template-columns: 1fr; }
     .grid-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-    .grid-3 { grid-template-columns: 1fr; }
+    .port-grid { grid-template-columns: 1fr; max-width: 440px; margin: 0 auto; }
   }
   @media (max-width: 640px) {
     .nav-a { display: none; }
     .grid-4, .form-grid { grid-template-columns: 1fr; }
-    .phone-iframe { height: 540px; }
+    .phone-iframe { height: 550px; }
     .form-box { padding: 20px 16px; }
   }
 </style>
@@ -216,12 +226,12 @@
 <body>
 
   <div class="promo-bar">
-    🔥 PRECIO DE LANZAMIENTO 2027 · OFERTA DE AÑO CON HASTA 40% OFF · CUPOS LIMITADOS
+    🔥 PRECIO DE LANZAMIENTO 2027 · HASTA 40% OFF PARA PARTIR EL AÑO FULL · CUPOS LIMITADOS
   </div>
 
   <nav class="nav">
     <div class="nav-inner">
-      <a href="#" class="logo"><span class="logo-dot"></span> BACKSTAGECL</a>
+      <a href="#" class="logo"><span class="logo-dot"></span> BACKSTAGE<span>CL</span></a>
       <div class="nav-links">
         <a href="#portafolio" class="nav-a">PORTAFOLIO</a>
         <a href="#precios" class="nav-a">PRECIOS</a>
@@ -236,81 +246,84 @@
     <div class="wrap">
       <div class="hero-grid">
         <div>
-          <span class="kicker">● PRESSKITS &amp; WEBS BOOKING PARA ARTISTAS Y DJS</span>
-          <h1>Vende tus shows como un <em>artista consolidado.</em></h1>
+          <span class="kicker">● PRESSKITS + WEBS BOOKING + MONITOREO DE MÉTRICAS</span>
+          <h1>Cierra más fechas con una imagen <em>de otro nivel.</em></h1>
           <p class="hero-p">
-            Dossier PDF de 8 páginas ultra-liviano + Página Web 24/7 con tu música sonando adentro, Rider Técnico y botón directo a tu WhatsApp de Booking.
+            Diseñamos tu <strong>Presskit de 8 páginas</strong> y tu <strong>Web Booking 24/7</strong> con tus temas sonando en vivo, Rider Técnico, botón directo a WhatsApp y monitoreo semanal de tus números.
           </p>
           <div class="hero-cta">
             <a href="#pedido" class="btn btn-red">Pedir mi Presskit / Web →</a>
-            <a href="#precios" class="btn">Ver Ofertas 2027</a>
+            <a href="#portafolio" class="btn">Ver Portafolio</a>
           </div>
           <div class="trust-pills">
-            <span>✓ Entrega rápida</span>
-            <span>✓ 100% móvil</span>
-            <span>✓ Reproductor de sets en vivo</span>
+            <span>✓ Sin páginas en blanco en celular</span>
+            <span>✓ Audio en vivo adentro</span>
+            <span>✓ Monitoreo semanal</span>
           </div>
         </div>
 
         <div class="phone-showcase">
           <div class="phone-frame">
             <div class="phone-notch"></div>
-            <iframe class="phone-iframe" src="./sariel/" title="Demo interactiva BACKSTAGECL en vivo"></iframe>
+            <iframe class="phone-iframe" src="./kairo/" title="Demo interactiva BACKSTAGECL en vivo"></iframe>
           </div>
           <div class="demo-hint">
-            👆 Pruébala aquí mismo (toca <b>SETS ▶</b> para escuchar) · <a href="./sariel/" target="_blank" rel="noopener" style="color:var(--red);text-decoration:none;font-weight:700;">Abrir pantalla completa ↗</a>
+            👆 Toca <b>SETS ▶</b> o <b>VER DOSSIER (8 PÁGS)</b> · <a href="./kairo/" target="_blank" rel="noopener" style="color:var(--red);text-decoration:none;font-weight:700;">Pantalla completa ↗</a>
           </div>
         </div>
       </div>
     </div>
   </header>
 
-  <!-- Portafolio y Confianza -->
+  <!-- Portafolio con Portadas Reales -->
   <section id="portafolio">
     <div class="wrap">
       <div class="sec-head">
-        <span class="kicker">● PORTAFOLIO &amp; NIVEL EDITORIAL</span>
-        <h2>Trabajos y estilo real en la escena</h2>
-        <p>Diseño a medida para cada identidad: editorial de lujo oscuro, estética club o booking 24/7 interactivo.</p>
+        <span class="kicker">● PORTAFOLIO REAL</span>
+        <h2>Así se ven los dossiers que cierran eventos</h2>
+        <p>Portadas reales diseñadas a la medida de cada artista y DJ.</p>
       </div>
 
-      <div class="grid-3">
+      <div class="port-grid">
         <div class="port-card">
-          <div class="port-banner port-nemj">
-            <span class="port-tag">PRESSKIT 7 PÁGS · EDITORIAL LUJO</span>
-            <div class="port-title">DJ NEMJ</div>
+          <div class="port-cover-wrap">
+            <span class="port-pill">PRESSKIT · EDITORIAL LUJO</span>
+            <img class="port-cover-img" src="./assets/nemj_cover.jpg" alt="Portada Presskit DJ NEMJ" loading="lazy" />
           </div>
           <div class="port-body">
-            <p>Dossier internacional de Booking: portada full-bleed, hits +300M streams, Show Live, logística aérea/estadia y Rider Técnico.</p>
+            <div class="port-name">DJ NEMJ</div>
+            <div class="port-sub">Dossier Booking internacional · +300M streams, Show Live, viaje y Rider Técnico.</div>
             <div class="port-foot">
-              <a href="#pedido" class="btn btn-sm" style="width:100%;" onclick="pickPlan('Presskit PDF ($50.000 CLP)')">Quiero este estilo →</a>
+              <a href="#pedido" class="btn btn-sm" style="width:100%;" onclick="pickPlan('Presskit PDF ($50.000 CLP)')">Quiero este nivel →</a>
             </div>
           </div>
         </div>
 
         <div class="port-card">
-          <div class="port-banner port-trake">
-            <span class="port-tag">PRESSKIT 8 PÁGS · CLUB / GUARACHA</span>
-            <div class="port-title">DJ TRAKE</div>
+          <div class="port-cover-wrap">
+            <span class="port-pill">PRESSKIT · CLUB / GUARACHA</span>
+            <img class="port-cover-img" src="./assets/trake_cover.jpg" alt="Portada Presskit DJ TRAKE" loading="lazy" />
           </div>
           <div class="port-body">
-            <p>Dossier oficial "El Viajero": catálogo destacado, lanzamientos 2026, tarifa Show Live con reserva 50% y Rider Pioneer DJ.</p>
+            <div class="port-name">DJ TRAKE</div>
+            <div class="port-sub">Dossier "El Viajero" · 8 páginas, catálogo destacado, tarifa Show Live y Rider Pioneer.</div>
             <div class="port-foot">
-              <a href="#pedido" class="btn btn-sm" style="width:100%;" onclick="pickPlan('Presskit PDF ($50.000 CLP)')">Quiero este estilo →</a>
+              <a href="#pedido" class="btn btn-sm" style="width:100%;" onclick="pickPlan('Presskit PDF ($50.000 CLP)')">Quiero este nivel →</a>
             </div>
           </div>
         </div>
 
         <div class="port-card">
-          <div class="port-banner port-sariel">
-            <span class="port-tag">WEB BOOKING 24/7 + PDF 425 KB</span>
-            <div class="port-title">SARIEL DEEJAY</div>
+          <div class="port-cover-wrap">
+            <span class="port-pill">DEMO INTERACTIVA · WEB + PDF</span>
+            <img class="port-cover-img" src="./kairo/assets/portrait_cover.jpg" alt="Demo interactiva KAIRO VEX" loading="lazy" />
           </div>
           <div class="port-body">
-            <p>Demo real en vivo: Web móvil con reproductor SoundCloud integrado, Rider completo, descarga PDF instantánea y WhatsApp Booking.</p>
+            <div class="port-name">KAIRO VEX (Demo Live)</div>
+            <div class="port-sub">Prueba la Web 24/7 con reproductor en vivo + el visor instantáneo de 8 páginas (cero pantalla blanca).</div>
             <div class="port-foot">
-              <a href="./sariel/" target="_blank" rel="noopener" class="btn btn-red btn-sm" style="flex:1;">Ver Web ↗</a>
-              <a href="./sariel/DOSSIER_SARIEL_2027.pdf" target="_blank" rel="noopener" class="btn btn-sm" style="flex:1;">PDF ↗</a>
+              <a href="./kairo/" target="_blank" rel="noopener" class="btn btn-red btn-sm" style="flex:1;">Web Live ↗</a>
+              <a href="./kairo/dossier.html" target="_blank" rel="noopener" class="btn btn-sm" style="flex:1;">Dossier 8P ↗</a>
             </div>
           </div>
         </div>
@@ -323,8 +336,8 @@
     <div class="wrap">
       <div class="sec-head">
         <span class="kicker">● OFERTA DE LANZAMIENTO 2027</span>
-        <h2>Precios claros para partir este año con todo</h2>
-        <p>Pago directo por transferencia bancaria chilena o MercadoPago. Sin letra chica.</p>
+        <h2>Elige tu plan y parte esta semana</h2>
+        <p>Transferencia bancaria chilena o MercadoPago. Entrega rápida y personalizada.</p>
       </div>
 
       <div class="grid-4">
@@ -335,8 +348,8 @@
           <div class="price-now">$50.000 <span>CLP</span></div>
           <ul class="plan-list">
             <li>Dossier 8 págs nivel NEMJ / TRAKE</li>
-            <li>Ultra-liviano (&lt;500 KB) pa' WhatsApp</li>
-            <li>Tarifa, condiciones 50% y Rider Técnico</li>
+            <li>Visor web instantáneo + PDF &lt;500 KB</li>
+            <li>Tarifa, abono 50% y Rider Técnico</li>
             <li>Links clicables a redes y WhatsApp</li>
           </ul>
           <a href="#pedido" class="btn btn-sm" style="margin-top:auto;width:100%;" onclick="pickPlan('Presskit PDF ($50.000 CLP)')">Elegir Presskit →</a>
@@ -350,22 +363,22 @@
           <ul class="plan-list">
             <li>Web Booking 24/7 optimizada pa' celular</li>
             <li>Reproductor real de tus temas/sets adentro</li>
-            <li>Botón WhatsApp Booking + descarga PDF</li>
-            <li>Opción autoadministrable por Google Sheets</li>
+            <li>Botón WhatsApp Booking + Dossier 8 págs</li>
+            <li>Opción dominio propio a tu nombre</li>
           </ul>
           <a href="#pedido" class="btn btn-red btn-sm" style="margin-top:auto;width:100%;" onclick="pickPlan('Página Web del Artista ($75.000 CLP)')">Elegir Web 24/7 →</a>
         </div>
 
         <div class="plan-card">
-          <span class="plan-badge">MENSUAL · SIN CONTRATO</span>
+          <span class="plan-badge">MONITOREO SEMANAL</span>
           <div class="plan-name">Mantención + Estadísticas</div>
           <div class="price-old">Antes $45.000 CLP/mes</div>
           <div class="price-now">$29.990 <span>/ mes</span></div>
           <ul class="plan-list">
-            <li>Actualización semanal de Spotify, YT e IG</li>
-            <li>Carga de nuevos estrenos y fechas</li>
+            <li>Monitoreamos tus cifras de Spotify, YT e IG</li>
+            <li>Actualizamos tus números y lanzamientos</li>
             <li>1 gráfica mensual lista para Historias</li>
-            <li>Soporte prioritario directo por WhatsApp</li>
+            <li>Soporte directo por WhatsApp</li>
           </ul>
           <a href="#pedido" class="btn btn-sm" style="margin-top:auto;width:100%;" onclick="pickPlan('Mantención Mensual ($29.990 CLP/mes)')">Elegir Mensual →</a>
         </div>
@@ -379,7 +392,7 @@
             <li>Producción de Videoclip profesional</li>
             <li>Dossier Presskit PDF 8 páginas completo</li>
             <li>Página Web Booking 24/7 interactiva</li>
-            <li>Todo alineado bajo una sola identidad visual</li>
+            <li>Identidad visual completa lista pa' lanzar</li>
           </ul>
           <a href="#pedido" class="btn btn-bone btn-sm" style="margin-top:auto;width:100%;" onclick="pickPlan('Paquete Full: Videoclip + Presskit + Web ($249.990 CLP)')">Elegir Pack Full →</a>
         </div>
@@ -392,8 +405,8 @@
     <div class="wrap">
       <div class="sec-head">
         <span class="kicker">● PIDE EL TUYO EN 2 MINUTOS</span>
-        <h2>Envía tus datos y arrancamos hoy</h2>
-        <p>Completa el formulario y te llega directo a nuestro WhatsApp. Te contacto en menos de 24 horas.</p>
+        <h2>Mándanos tus datos y arrancamos hoy</h2>
+        <p>Se envía directo a nuestro WhatsApp. Te contacto en menos de 24 horas.</p>
       </div>
 
       <div class="form-box">
@@ -414,11 +427,11 @@
             </div>
             <div class="field full">
               <label for="fBio">BIO CORTA / PROPUESTA *</label>
-              <textarea id="fBio" rows="3" required placeholder="Cuéntanos tu estilo, ciudad y tipo de shows o lanzamientos..."></textarea>
+              <textarea id="fBio" rows="3" required placeholder="Tu estilo, ciudad, shows o lanzamientos principales..."></textarea>
             </div>
             <div class="field full">
-              <label for="fPhotos">LINK DE FOTOS (Drive / WeTransfer / Dropbox o IG)</label>
-              <input id="fPhotos" placeholder="Pega el link de tus fotos o escribe 'Las mando por WhatsApp'" />
+              <label for="fPhotos">FOTOS (Link Drive / WeTransfer o escribe "Las mando por WhatsApp")</label>
+              <input id="fPhotos" placeholder="Link de tus fotos o 'Las mando por WhatsApp'" />
             </div>
             <div class="field">
               <label for="fSpotify">SPOTIFY / SOUNDCLOUD</label>
@@ -452,8 +465,8 @@
         </form>
 
         <div class="form-success" id="formSuccess">
-          <div style="font-family:'Space Grotesk',sans-serif;font-size:18px;font-weight:700;">✓ ¡Listo! Te contacto en menos de 24 horas.</div>
-          <p style="font-size:13.5px;margin-top:6px;">Se abrió tu WhatsApp con todos los datos ordenados. Si no se abrió automáticamente, toca el botón abajo:</p>
+          <div style="font-family:'Space Grotesk',sans-serif;font-size:18px;font-weight:700;">✓ ¡Solicitud lista! Te contacto en menos de 24 horas.</div>
+          <p style="font-size:13.5px;margin-top:6px;">Se abrió tu WhatsApp con el resumen completo. Si no se abrió automático, toca abajo:</p>
           <a id="fallbackWa" href="#" target="_blank" rel="noopener" class="btn btn-wa btn-sm" style="margin-top:12px;">Abrir WhatsApp ahora ↗</a>
         </div>
       </div>
@@ -461,8 +474,8 @@
   </section>
 
   <footer>
-    <div style="font-family:'Cinzel',serif;font-size:16px;color:var(--champagne);letter-spacing:0.14em;">BACKSTAGECL</div>
-    <div>Presskits PDF &amp; Webs Booking 24/7 para Artistas, DJs y Productores · Chile 2027</div>
+    <div style="font-family:'Space Grotesk',sans-serif;font-size:17px;font-weight:700;color:#fff;letter-spacing:0.12em;">BACKSTAGE<span style="color:var(--red);">CL</span></div>
+    <div>Presskits PDF &amp; Webs Booking 24/7 para Artistas y DJs · Chile 2027</div>
     <div style="display:flex;gap:14px;">
       <a id="footWa" href="#" style="color:var(--wa);text-decoration:none;font-weight:700;">WhatsApp +56 9 9498 8258</a>
       <span>·</span>
