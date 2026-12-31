@@ -4,16 +4,17 @@
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>SARIEL DEEJAY — Booking Oficial 2027</title>
-<meta name="description" content="Dossier Booking 24/7 de SARIEL DEEJAY (El Arcángel). Sets oficiales, Rider Técnico, descarga PDF y reserva directa por WhatsApp." />
-<meta name="theme-color" content="#0B0B0C" />
+<meta name="description" content="Dossier Booking 24/7 de SARIEL DEEJAY (El Arcángel). Sets oficiales, Rider Técnico, descarga PDF rápida y reserva directa por WhatsApp." />
+<meta name="theme-color" content="#08080A" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
 <style>
   :root {
-    --bg: #0B0B0C;
-    --surface: #131317;
-    --border: rgba(244, 241, 234, 0.14);
+    --bg: #08080A;
+    --surface: #121216;
+    --surface-2: #18181F;
+    --border: rgba(217, 195, 169, 0.16);
     --red: #E63946;
     --champagne: #D9C3A9;
     --bone: #F4F1EA;
@@ -22,88 +23,145 @@
   * { margin: 0; padding: 0; box-sizing: border-box; }
   body {
     min-height: 100vh;
-    background: radial-gradient(circle at 82% 8%, rgba(155, 22, 36, 0.42) 0%, var(--bg) 52%);
+    background:
+      radial-gradient(circle at 80% 4%, rgba(168, 22, 36, 0.36) 0%, transparent 45%),
+      radial-gradient(circle at 12% 85%, rgba(217, 195, 169, 0.07) 0%, transparent 45%),
+      var(--bg);
     color: var(--bone);
     font-family: 'Inter', system-ui, sans-serif;
-    display: flex; justify-content: center; padding: 16px 14px 48px;
+    display: flex; justify-content: center; padding: 14px 14px 96px;
+    -webkit-font-smoothing: antialiased;
   }
-  .app { width: 100%; max-width: 460px; display: flex; flex-direction: column; gap: 15px; }
-  .top-rule { height: 3px; background: var(--red); width: 100%; }
-  .header { display: flex; justify-content: space-between; align-items: center; padding: 8px 0 12px; border-bottom: 1px solid var(--border); }
-  .brand-logo { height: 30px; width: auto; mix-blend-mode: screen; }
+  .app { width: 100%; max-width: 470px; display: flex; flex-direction: column; gap: 16px; }
+  .topbar {
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 8px 2px 12px; border-bottom: 1px solid var(--border);
+  }
+  .brand-logo { height: 26px; width: auto; mix-blend-mode: screen; }
   .live-pill {
-    font-family: 'JetBrains Mono', monospace; font-size: 10.5px; font-weight: 700;
-    padding: 5px 10px; border: 1px solid rgba(217,195,169,0.4); color: var(--champagne);
-    background: rgba(244,241,234,0.05); letter-spacing: 0.08em;
+    font-family: 'JetBrains Mono', monospace; font-size: 10px; font-weight: 700;
+    padding: 5px 11px; border-radius: 999px; border: 1px solid rgba(217,195,169,0.38);
+    color: var(--champagne); background: rgba(244,241,234,0.04); letter-spacing: 0.1em;
   }
-  .hero-card {
-    position: relative; overflow: hidden; background: #101014;
-    border: 1px solid var(--border); border-left: 4px solid var(--red); padding: 20px 18px 18px;
-  }
-  .hero-portrait {
-    position: absolute; right: -14px; bottom: 0; height: 215px; width: auto;
-    opacity: 0.42; pointer-events: none; filter: contrast(1.06);
-  }
-  .hero-inner { position: relative; z-index: 2; max-width: 78%; }
-  .kicker { font-family: 'JetBrains Mono', monospace; font-size: 10.5px; color: var(--red); letter-spacing: 0.14em; font-weight: 700; }
-  h1 { font-family: 'Cinzel', 'Space Grotesk', serif; font-size: 32px; line-height: 1.02; color: var(--champagne); margin-top: 6px; letter-spacing: 0.04em; }
-  .alias { font-family: 'Instrument Serif', serif; font-style: italic; font-size: 21px; color: var(--bone); margin-top: 2px; }
-  .role-mono { font-family: 'JetBrains Mono', monospace; font-size: 11px; color: var(--muted); margin-top: 8px; }
 
-  .tabs { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; }
-  .tab {
-    background: #141418; border: 1px solid var(--border); color: var(--champagne);
-    font-family: 'JetBrains Mono', monospace; font-size: 11px; font-weight: 700; padding: 11px 4px; cursor: pointer;
-    letter-spacing: 0.06em; transition: all 0.15s ease;
+  /* Cinematic Editorial Hero */
+  .hero {
+    position: relative; border-radius: 16px; overflow: hidden;
+    border: 1px solid var(--border); background: #0B0B0F;
+    min-height: 360px; display: flex; flex-direction: column; justify-content: flex-end;
+    box-shadow: 0 24px 70px rgba(0,0,0,0.75);
   }
-  .tab.active { background: var(--red); color: #fff; border-color: var(--red); }
+  .hero-img {
+    position: absolute; inset: 0; width: 100%; height: 100%;
+    object-fit: cover; object-position: center 15%; opacity: 0.88;
+  }
+  .hero-scrim {
+    position: absolute; inset: 0;
+    background: linear-gradient(180deg, rgba(8,8,10,0.22) 0%, rgba(8,8,10,0.18) 38%, rgba(8,8,10,0.92) 78%, #08080A 100%);
+  }
+  .hero-body { position: relative; z-index: 2; padding: 20px; }
+  .kicker { font-family: 'JetBrains Mono', monospace; font-size: 10px; color: var(--red); letter-spacing: 0.18em; font-weight: 700; }
+  h1 { font-family: 'Cinzel', Georgia, serif; font-size: 32px; line-height: 1.04; color: var(--champagne); margin-top: 6px; letter-spacing: 0.06em; }
+  .alias { font-family: 'Instrument Serif', serif; font-style: italic; font-size: 22px; color: var(--bone); margin-top: 2px; }
+  .hero-meta { font-family: 'JetBrains Mono', monospace; font-size: 10.5px; color: var(--muted); margin-top: 6px; }
+  .hero-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 14px; }
+
+  /* Segmented Tabs */
+  .tabs {
+    display: grid; grid-template-columns: repeat(4, 1fr); gap: 5px;
+    background: var(--surface); border: 1px solid var(--border); padding: 5px; border-radius: 12px;
+  }
+  .tab {
+    background: transparent; border: none; color: var(--muted); border-radius: 8px;
+    font-family: 'JetBrains Mono', monospace; font-size: 10.5px; font-weight: 700;
+    padding: 10px 4px; cursor: pointer; letter-spacing: 0.08em; transition: all 0.16s ease;
+  }
+  .tab.active { background: var(--red); color: #fff; box-shadow: 0 6px 20px rgba(230,57,70,0.35); }
 
   .panel { display: none; flex-direction: column; gap: 13px; animation: fade .2s ease; }
   .panel.active { display: flex; }
   @keyframes fade { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
 
-  .card { background: rgba(19,19,23,0.92); border: 1px solid var(--border); border-left: 3px solid var(--red); padding: 16px; }
-  .bio { font-size: 13.5px; line-height: 1.58; color: rgba(244,241,234,0.86); margin-top: 8px; }
-  .row { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 11px 0; border-bottom: 1px solid rgba(244,241,234,0.09); }
-  .row:last-child { border-bottom: none; }
-  .mono { font-family: 'JetBrains Mono', monospace; font-size: 11.5px; color: var(--champagne); }
-  .link-red { color: var(--red); text-decoration: none; font-family: 'JetBrains Mono', monospace; font-size: 11.5px; font-weight: 700; flex-shrink: 0; }
+  .card {
+    background: rgba(18,18,22,0.92); border: 1px solid var(--border);
+    border-radius: 14px; padding: 18px;
+  }
+  .card-accent { border-left: 3px solid var(--red); }
+  .bio { font-size: 13.5px; line-height: 1.62; color: rgba(244,241,234,0.86); margin-top: 8px; }
 
-  .fee-box { border: 1px solid var(--champagne); padding: 14px; margin: 10px 0; background: rgba(11,11,12,0.7); }
-  .fee-num { font-family: 'Space Grotesk', sans-serif; font-size: 32px; font-weight: 700; color: var(--bone); line-height: 1.05; }
+  .set-card {
+    display: flex; align-items: center; justify-content: space-between; gap: 12px;
+    padding: 12px; border-radius: 11px; background: #0D0D11; border: 1px solid rgba(217,195,169,0.12);
+    margin-top: 10px; text-decoration: none; color: inherit;
+  }
+  .set-left { display: flex; align-items: center; gap: 11px; min-width: 0; }
+  .set-thumb { width: 44px; height: 44px; border-radius: 8px; object-fit: cover; flex-shrink: 0; border: 1px solid rgba(217,195,169,0.2); }
+  .set-title { font-family: 'Space Grotesk', sans-serif; font-size: 13px; font-weight: 700; color: var(--bone); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .set-sub { font-family: 'JetBrains Mono', monospace; font-size: 10.5px; color: var(--champagne); margin-top: 2px; }
+  .play-pill {
+    flex-shrink: 0; padding: 7px 11px; border-radius: 999px; background: rgba(230,57,70,0.16);
+    border: 1px solid rgba(230,57,70,0.55); color: #fff; font-family: 'JetBrains Mono', monospace;
+    font-size: 10px; font-weight: 700;
+  }
+
+  .row { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 11px 0; border-bottom: 1px solid rgba(244,241,234,0.08); font-size: 13px; }
+  .row:last-child { border-bottom: none; }
+  .mono { font-family: 'JetBrains Mono', monospace; font-size: 11px; color: var(--champagne); }
+
+  .fee-box {
+    border: 1px solid var(--champagne); border-radius: 10px; padding: 16px; margin: 12px 0;
+    background: linear-gradient(135deg, rgba(24,18,20,0.9), rgba(11,11,14,0.95));
+  }
+  .fee-num { font-family: 'Space Grotesk', sans-serif; font-size: 36px; font-weight: 700; color: var(--bone); line-height: 1.05; margin-top: 4px; }
 
   .btn {
     display: flex; align-items: center; justify-content: center; gap: 8px; width: 100%;
     text-align: center; text-decoration: none; font-family: 'Space Grotesk', sans-serif;
-    font-weight: 700; font-size: 14.5px; padding: 14px; cursor: pointer; border: none; letter-spacing: 0.03em;
+    font-weight: 700; font-size: 13.5px; padding: 13px 14px; border-radius: 10px;
+    cursor: pointer; border: none; letter-spacing: 0.03em; transition: transform 0.14s ease;
   }
-  .btn-red { background: var(--red); color: #fff; }
+  .btn:hover { transform: translateY(-1px); }
+  .btn-red { background: var(--red); color: #fff; box-shadow: 0 8px 24px rgba(230,57,70,0.3); }
   .btn-bone { background: var(--bone); color: #0B0B0C; }
-  .btn-wa { background: #25D366; color: #04150A; }
+  .btn-ghost { background: rgba(244,241,234,0.06); border: 1px solid var(--border); color: var(--champagne); }
+  .btn-wa { background: linear-gradient(135deg, #25D366, #16A34A); color: #03150A; box-shadow: 0 10px 28px rgba(37,211,102,0.3); }
+
   .socials { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; }
   .soc-btn {
-    display: block; text-align: center; padding: 10px; border: 1px solid var(--border);
-    background: #141418; color: var(--champagne); text-decoration: none;
-    font-family: 'JetBrains Mono', monospace; font-size: 11px; font-weight: 700;
+    display: block; text-align: center; padding: 11px; border-radius: 10px; border: 1px solid var(--border);
+    background: var(--surface); color: var(--champagne); text-decoration: none;
+    font-family: 'JetBrains Mono', monospace; font-size: 10.5px; font-weight: 700;
   }
-  footer { text-align: center; font-family: 'JetBrains Mono', monospace; font-size: 10px; color: rgba(217,195,169,0.45); padding-top: 8px; letter-spacing: 0.12em; }
+
+  .sticky-bar {
+    position: fixed; bottom: 0; left: 0; right: 0; z-index: 40;
+    background: rgba(8,8,10,0.92); backdrop-filter: blur(12px);
+    border-top: 1px solid var(--border); padding: 10px 14px;
+    display: flex; justify-content: center;
+  }
+  .sticky-inner { width: 100%; max-width: 470px; display: grid; grid-template-columns: 1.35fr 1fr; gap: 8px; }
+  footer { text-align: center; font-family: 'JetBrains Mono', monospace; font-size: 9.5px; color: rgba(217,195,169,0.42); padding-top: 6px; letter-spacing: 0.14em; }
 </style>
 </head>
 <body>
   <div class="app">
-    <div class="top-rule"></div>
-    <div class="header">
-      <img class="brand-logo" src="./assets/logo.jpg" alt="SARIEL DEEJAY" />
+    <div class="topbar">
+      <img class="brand-logo" src="./assets/logo_opt.jpg" alt="SARIEL DEEJAY" />
       <span class="live-pill" id="syncBadge">● BOOKING 2027</span>
     </div>
 
-    <div class="hero-card">
-      <img class="hero-portrait" src="./assets/portrait.png" alt="SARIEL DEEJAY" />
-      <div class="hero-inner">
-        <div class="kicker">● PRESSKIT &amp; BOOKING 24/7</div>
+    <div class="hero">
+      <img class="hero-img" src="./assets/portrait_cover.jpg" alt="SARIEL DEEJAY" />
+      <div class="hero-scrim"></div>
+      <div class="hero-body">
+        <div class="kicker">● DOSSIER OFICIAL 24/7</div>
         <h1 id="vName">SARIEL DEEJAY</h1>
         <div class="alias" id="vAlias">El Arcángel</div>
-        <div class="role-mono" id="vRole">DJ · GUARACHA · CLUB CHILE</div>
+        <div class="hero-meta" id="vRole">DJ · GUARACHA · CLUB CHILE · Santiago &amp; Regiones, Chile</div>
+        <div class="hero-actions">
+          <a class="btn btn-red" href="./DOSSIER_SARIEL_2027.pdf" download>⬇ PDF (424 KB)</a>
+          <button class="btn btn-ghost" type="button" onclick="go('p2')">▶ ESCUCHAR SETS</button>
+        </div>
       </div>
     </div>
 
@@ -115,12 +173,10 @@
     </div>
 
     <section class="panel active" id="p1">
-      <div class="card">
-        <div class="kicker">● PROPUESTA ARTÍSTICA</div>
+      <div class="card card-accent">
+        <div class="kicker">● PROPUESTA EN CABINA</div>
         <p class="bio" id="vBio">Prepárate para vivir una sesión de alto impacto cargada de guaracha, ritmo club y lectura real de pista. “SARIEL DEEJAY” (El Arcángel) es un DJ chileno enfocado en sesiones explosivas que conectan desde el primer minuto con el público de clubes, productoras y fiestas masivas.</p>
       </div>
-      <a class="btn btn-red" href="./DOSSIER_SARIEL_2027.pdf" download>⬇ DESCARGAR DOSSIER PDF (8 PÁGS)</a>
-      <button class="btn btn-bone" type="button" onclick="go('p2')">▶ ESCUCHAR SETS OFICIALES</button>
       <div class="socials">
         <a class="soc-btn" target="_blank" rel="noopener" href="https://www.instagram.com/sarieldeejay/">INSTAGRAM ↗</a>
         <a class="soc-btn" target="_blank" rel="noopener" href="https://soundcloud.com/jorge-delreal">SOUNDCLOUD ↗</a>
@@ -134,16 +190,15 @@
         <div class="kicker">● CATÁLOGO &amp; SETS VERIFICADOS</div>
         <div id="vSets"></div>
       </div>
-      <a class="btn btn-red" href="./DOSSIER_SARIEL_2027.pdf" download>⬇ DESCARGAR PRESSKIT PDF</a>
     </section>
 
     <section class="panel" id="p3">
-      <div class="card">
-        <div class="kicker">● RIDER TÉCNICO &amp; CABINA</div>
-        <div id="vRider"></div>
+      <div class="card card-accent">
+        <div class="kicker">● RIDER TÉCNICO DE CABINA</div>
+        <div id="vRider" style="margin-top:6px;"></div>
       </div>
       <div class="card">
-        <div class="kicker">● LOGÍSTICA &amp; REGIONES</div>
+        <div class="kicker">● VIAJE &amp; HOSPITALIDAD</div>
         <p class="bio">Traslado ida y vuelta coordinado con producción (aéreo o terrestre según distancia) + transporte local al recinto. Alojamiento privado en hotel cómodo con check-in previo al show para fechas en regiones.</p>
       </div>
     </section>
@@ -154,21 +209,26 @@
         <div class="fee-box">
           <div class="mono">VALOR REFERENCIAL SHOW</div>
           <div class="fee-num" id="vFee">$180.000</div>
-          <div class="mono" id="vFeeSub" style="margin-top:3px;">CLP (Ref.) · Consultar Regiones</div>
+          <div class="mono" id="vFeeSub" style="margin-top:4px;">CLP (Ref.) · Consultar Regiones</div>
         </div>
         <div class="row"><span>Duración</span><span class="mono" id="vDur">1 HORA (EXTENDIBLE A CONVENIR)</span></div>
         <div class="row"><span>Reserva de fecha</span><span class="mono">50% abono previo</span></div>
         <div class="row"><span>Cobertura</span><span class="mono" id="vCity">Santiago &amp; Regiones, Chile</span></div>
       </div>
-      <a class="btn btn-wa" id="waLink" target="_blank" rel="noopener" href="https://wa.me/56973226366?text=Hola%20SARIEL%20DEEJAY%2C%20vi%20tu%20Dossier%20Booking%202027%20y%20quiero%20consultar%20disponibilidad%20de%20fecha.">💬 RESERVAR POR WHATSAPP ↗</a>
-      <a class="btn btn-bone" href="./DOSSIER_SARIEL_2027.pdf" download>⬇ DESCARGAR DOSSIER PDF (8 PÁGS)</a>
     </section>
 
-    <footer>EL PASAJE STUDIO · BOOKING DIGITAL 24/7</footer>
+    <footer>BOOKING DIGITAL 24/7 · SARIEL DEEJAY</footer>
+  </div>
+
+  <div class="sticky-bar">
+    <div class="sticky-inner">
+      <a class="btn btn-wa" id="waLink" target="_blank" rel="noopener" href="https://wa.me/56973226366?text=Hola%20SARIEL%20DEEJAY%2C%20vi%20tu%20Dossier%20Booking%202027%20y%20quiero%20consultar%20disponibilidad%20de%20fecha.">💬 RESERVAR WHATSAPP</a>
+      <a class="btn btn-bone" href="./DOSSIER_SARIEL_2027.pdf" download>⬇ PDF 8 PÁGS</a>
+    </div>
   </div>
 
 <script>
-  const DEFAULT_DATA = {"artistName":"SARIEL DEEJAY","alias":"El Arcángel","roleLine":"DJ · GUARACHA · CLUB CHILE","city":"Santiago & Regiones, Chile","bio1":"Prepárate para vivir una sesión de alto impacto cargada de guaracha, ritmo club y lectura real de pista. “SARIEL DEEJAY” (El Arcángel) es un DJ chileno enfocado en sesiones explosivas que conectan desde el primer minuto con el público de clubes, productoras y fiestas masivas.","feeAmount":"$180.000","feeSub":"CLP (Ref.) · Consultar Regiones","duration":"1 HORA (EXTENDIBLE A CONVENIR)","whatsappDigits":"56973226366","sheetCsvUrl":"","sets":[{"title":"SARIEL DEEJAY — EL INCOMPARABLE VOL. 1","sub":"Set Oficial · 31:25 · Estreno Dic 2026","url":"https://soundcloud.com/jorge-delreal/el-incomparable-vol-1-el"},{"title":"SARIEL DEEJAY — METAMORFOSIS VOL. 1","sub":"El Comienzo · 33:12 · +685 plays","url":"https://soundcloud.com/jorge-delreal/metamorfosis-vol-1-el-comienso"},{"title":"SARIEL DEEJAY — CALENTANDO MOTORES 001","sub":"El Arcángel · 12:26 · +250 plays","url":"https://soundcloud.com/jorge-delreal/calentando-motores-el-arcangel"},{"title":"SESIÓN CLUB EN VIVO · GUARACHA & URBANO CL","sub":"Selección 2027 para pistas y festivales","url":"https://www.instagram.com/sarieldeejay/"},{"title":"CANAL OFICIAL YOUTUBE · CLIPS & SETS","sub":"@sarieldeejay_01 · Contenido audiovisual","url":"https://www.youtube.com/@sarieldeejay_01"}],"rider":["Equipamiento Pioneer DJ compatible: CDJ-3000 / CDJ-2000NXS2 / XDJ-XZ / XDJ-RX3","Mixer DJM-900NXS2 / DJM-A9 o consola equivalente en perfecto estado","Monitoreo en cabina obligatorio con control independiente de volumen","Iluminación roja/blanca y pantalla apta para logo/visuales del artista"]};
+  const DEFAULT_DATA = {"artistName":"SARIEL DEEJAY","alias":"El Arcángel","roleLine":"DJ · GUARACHA · CLUB CHILE","city":"Santiago & Regiones, Chile","bio1":"Prepárate para vivir una sesión de alto impacto cargada de guaracha, ritmo club y lectura real de pista. “SARIEL DEEJAY” (El Arcángel) es un DJ chileno enfocado en sesiones explosivas que conectan desde el primer minuto con el público de clubes, productoras y fiestas masivas.","feeAmount":"$180.000","feeSub":"CLP (Ref.) · Consultar Regiones","duration":"1 HORA (EXTENDIBLE A CONVENIR)","whatsappDigits":"56973226366","sheetCsvUrl":"","coverThumb":"./assets/cover_thumb.jpg","sets":[{"title":"SARIEL DEEJAY — EL INCOMPARABLE VOL. 1","sub":"Set Oficial · 31:25 · Estreno Dic 2026","url":"https://soundcloud.com/jorge-delreal/el-incomparable-vol-1-el"},{"title":"SARIEL DEEJAY — METAMORFOSIS VOL. 1","sub":"El Comienzo · 33:12 · +685 plays","url":"https://soundcloud.com/jorge-delreal/metamorfosis-vol-1-el-comienso"},{"title":"SARIEL DEEJAY — CALENTANDO MOTORES 001","sub":"El Arcángel · 12:26 · +250 plays","url":"https://soundcloud.com/jorge-delreal/calentando-motores-el-arcangel"},{"title":"SESIÓN CLUB EN VIVO · GUARACHA & URBANO CL","sub":"Selección 2027 para pistas y festivales","url":"https://www.instagram.com/sarieldeejay/"},{"title":"CANAL OFICIAL YOUTUBE · CLIPS & SETS","sub":"@sarieldeejay_01 · Contenido audiovisual","url":"https://www.youtube.com/@sarieldeejay_01"}],"rider":["Equipamiento Pioneer DJ compatible: CDJ-3000 / CDJ-2000NXS2 / XDJ-XZ / XDJ-RX3","Mixer DJM-900NXS2 / DJM-A9 o consola equivalente en perfecto estado","Monitoreo en cabina obligatorio con control independiente de volumen","Iluminación roja/blanca y pantalla apta para logo/visuales del artista"]};
 
   function go(id) {
     document.querySelectorAll('.tab').forEach((b) => b.classList.toggle('active', b.dataset.t === id));
@@ -179,7 +239,7 @@
   function renderData(d) {
     document.getElementById('vName').textContent = d.artistName;
     document.getElementById('vAlias').textContent = d.alias;
-    document.getElementById('vRole').textContent = d.roleLine;
+    document.getElementById('vRole').textContent = d.roleLine + ' · ' + d.city;
     document.getElementById('vBio').textContent = d.bio1;
     document.getElementById('vFee').textContent = d.feeAmount;
     document.getElementById('vFeeSub').textContent = d.feeSub;
@@ -190,14 +250,13 @@
       document.getElementById('waLink').href = 'https://wa.me/' + digits + '?text=' + encodeURIComponent('Hola ' + d.artistName + ', vi tu Web Booking y quiero consultar disponibilidad de fecha.');
     }
     document.getElementById('vSets').innerHTML = (d.sets || [])
-      .map((s, i) => '<div class="row"><div><strong>0' + (i + 1) + ' · ' + s.title + '</strong><div class="mono">' + s.sub + '</div></div><a class="link-red" target="_blank" rel="noopener" href="' + s.url + '">ABRIR ↗</a></div>')
+      .map((s) => '<a class="set-card" target="_blank" rel="noopener" href="' + s.url + '"><div class="set-left"><img class="set-thumb" src="' + d.coverThumb + '" alt="" /><div style="min-width:0;"><div class="set-title">' + s.title + '</div><div class="set-sub">' + s.sub + '</div></div></div><span class="play-pill">▶ ABRIR</span></a>')
       .join('');
     document.getElementById('vRider').innerHTML = (d.rider || [])
-      .map((r) => '<div class="row"><span style="font-size:13px;line-height:1.45;">▸ ' + r + '</span></div>')
+      .map((r) => '<div class="row"><span>▸ ' + r + '</span></div>')
       .join('');
   }
 
-  // Parser CSV simple (compatible con Google Sheets "Publicar en la web -> CSV")
   function parseCsvKV(csvText) {
     const lines = csvText.split(/\r?\n/).filter(Boolean);
     const map = {};
@@ -223,11 +282,7 @@
       const sheetSets = [];
       for (let i = 1; i <= 10; i++) {
         if (kv['set' + i + '_title']) {
-          sheetSets.push({
-            title: kv['set' + i + '_title'],
-            sub: kv['set' + i + '_sub'] || '',
-            url: kv['set' + i + '_url'] || '#',
-          });
+          sheetSets.push({ title: kv['set' + i + '_title'], sub: kv['set' + i + '_sub'] || '', url: kv['set' + i + '_url'] || '#' });
         }
       }
       if (sheetSets.length) merged.sets = sheetSets;
