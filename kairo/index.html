@@ -1,0 +1,480 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>KAIRO VEX — Booking Oficial 2027</title>
+<meta name="description" content="Dossier Booking 24/7 de KAIRO VEX (Demo Interactiva · Artista / DJ). Escucha sus sets en vivo, revisa el Rider Técnico completo, descarga el PDF y reserva por WhatsApp." />
+<meta name="theme-color" content="#08080A" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
+<style>
+  :root {
+    --bg: #08080A;
+    --surface: #121216;
+    --surface-2: #18181F;
+    --border: rgba(217, 195, 169, 0.16);
+    --red: #E63946;
+    --champagne: #D9C3A9;
+    --bone: #F4F1EA;
+    --muted: rgba(244, 241, 234, 0.74);
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    min-height: 100vh;
+    background:
+      radial-gradient(circle at 80% 4%, rgba(168, 22, 36, 0.36) 0%, transparent 45%),
+      radial-gradient(circle at 12% 85%, rgba(217, 195, 169, 0.07) 0%, transparent 45%),
+      var(--bg);
+    color: var(--bone);
+    font-family: 'Inter', system-ui, sans-serif;
+    display: flex; justify-content: center; padding: 14px 14px 98px;
+    -webkit-font-smoothing: antialiased;
+  }
+  .app { width: 100%; max-width: 500px; display: flex; flex-direction: column; gap: 16px; }
+  .topbar {
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 8px 2px 12px; border-bottom: 1px solid var(--border);
+  }
+  .brand-logo { height: 26px; width: auto; mix-blend-mode: screen; }
+  .live-pill {
+    font-family: 'JetBrains Mono', monospace; font-size: 10px; font-weight: 700;
+    padding: 5px 11px; border-radius: 999px; border: 1px solid rgba(217,195,169,0.38);
+    color: var(--champagne); background: rgba(244,241,234,0.04); letter-spacing: 0.1em;
+  }
+
+  /* Cinematic Editorial Hero */
+  .hero {
+    position: relative; border-radius: 16px; overflow: hidden;
+    border: 1px solid var(--border); background: #0B0B0F;
+    min-height: 365px; display: flex; flex-direction: column; justify-content: flex-end;
+    box-shadow: 0 24px 70px rgba(0,0,0,0.75);
+  }
+  .hero-img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center 15%; opacity: 0.88; }
+  .hero-scrim {
+    position: absolute; inset: 0;
+    background: linear-gradient(180deg, rgba(8,8,10,0.2) 0%, rgba(8,8,10,0.18) 38%, rgba(8,8,10,0.92) 78%, #08080A 100%);
+  }
+  .hero-body { position: relative; z-index: 2; padding: 20px; }
+  .kicker { font-family: 'JetBrains Mono', monospace; font-size: 10px; color: var(--red); letter-spacing: 0.18em; font-weight: 700; }
+  h1 { font-family: 'Cinzel', Georgia, serif; font-size: 32px; line-height: 1.04; color: var(--champagne); margin-top: 6px; letter-spacing: 0.06em; }
+  .alias { font-family: 'Instrument Serif', serif; font-style: italic; font-size: 22px; color: var(--bone); margin-top: 2px; }
+  .hero-meta { font-family: 'JetBrains Mono', monospace; font-size: 10.5px; color: var(--muted); margin-top: 6px; }
+  .hero-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 14px; }
+
+  /* Segmented Tabs */
+  .tabs {
+    display: grid; grid-template-columns: repeat(4, 1fr); gap: 5px;
+    background: var(--surface); border: 1px solid var(--border); padding: 5px; border-radius: 12px;
+    position: sticky; top: 8px; z-index: 30; backdrop-filter: blur(10px);
+  }
+  .tab {
+    background: transparent; border: none; color: var(--muted); border-radius: 8px;
+    font-family: 'JetBrains Mono', monospace; font-size: 10.5px; font-weight: 700;
+    padding: 10px 4px; cursor: pointer; letter-spacing: 0.08em; transition: all 0.16s ease;
+  }
+  .tab.active { background: var(--red); color: #fff; box-shadow: 0 6px 20px rgba(230,57,70,0.35); }
+
+  .panel { display: none; flex-direction: column; gap: 13px; animation: fade .2s ease; }
+  .panel.active { display: flex; }
+  @keyframes fade { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
+
+  .card { background: rgba(18,18,22,0.94); border: 1px solid var(--border); border-radius: 14px; padding: 18px; }
+  .card-accent { border-left: 3px solid var(--red); }
+  .card-alert { background: rgba(230, 57, 70, 0.08); border: 1px solid rgba(230, 57, 70, 0.5); border-radius: 14px; padding: 16px; }
+  .sec-title { font-family: 'Cinzel', Georgia, serif; font-size: 18px; color: var(--champagne); letter-spacing: 0.06em; margin-top: 4px; }
+  .bio { font-size: 13.5px; line-height: 1.62; color: rgba(244,241,234,0.88); margin-top: 10px; }
+
+  .stat-pill {
+    margin-top: 8px; padding: 11px 13px; border-radius: 9px;
+    background: #0D0D11; border: 1px solid rgba(217,195,169,0.14); border-left: 3px solid var(--red);
+    font-family: 'Space Grotesk', sans-serif; font-size: 12.5px; font-weight: 700; color: var(--bone);
+  }
+
+  /* Embedded Live Player Box */
+  .player-shell {
+    background: #0C0C10; border: 1px solid rgba(230,57,70,0.45); border-radius: 14px;
+    padding: 14px; display: flex; flex-direction: column; gap: 10px;
+  }
+  .player-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+  .player-now { font-family: 'Space Grotesk', sans-serif; font-size: 13px; font-weight: 700; color: var(--bone); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .player-frame { width: 100%; border: none; border-radius: 10px; background: #14141A; display: block; }
+
+  .set-card {
+    display: flex; align-items: center; justify-content: space-between; gap: 10px;
+    padding: 11px 12px; border-radius: 11px; background: #0D0D11; border: 1px solid rgba(217,195,169,0.12);
+    margin-top: 10px; cursor: pointer; transition: border-color 0.15s ease, background 0.15s ease;
+  }
+  .set-card.playing { border-color: var(--red); background: rgba(230,57,70,0.1); }
+  .set-left { display: flex; align-items: center; gap: 11px; min-width: 0; flex: 1; }
+  .set-thumb { width: 44px; height: 44px; border-radius: 8px; object-fit: cover; flex-shrink: 0; border: 1px solid rgba(217,195,169,0.2); }
+  .set-title { font-family: 'Space Grotesk', sans-serif; font-size: 13px; font-weight: 700; color: var(--bone); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .set-sub { font-family: 'JetBrains Mono', monospace; font-size: 10.5px; color: var(--champagne); margin-top: 2px; }
+  .set-actions { display: flex; gap: 6px; flex-shrink: 0; }
+  .play-pill {
+    padding: 7px 10px; border-radius: 999px; background: var(--red); border: none; color: #fff;
+    font-family: 'JetBrains Mono', monospace; font-size: 10px; font-weight: 700; cursor: pointer;
+  }
+  .ext-pill {
+    padding: 7px 9px; border-radius: 999px; background: rgba(244,241,234,0.06); border: 1px solid var(--border);
+    color: var(--champagne); font-family: 'JetBrains Mono', monospace; font-size: 10px; font-weight: 700; text-decoration: none;
+  }
+
+  .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 10px; }
+  .mini-card { background: #0D0D11; border: 1px solid rgba(217,195,169,0.12); border-radius: 10px; padding: 12px; }
+  .mini-h { font-family: 'Cinzel', serif; font-size: 11.5px; color: var(--champagne); margin-bottom: 5px; letter-spacing: 0.06em; }
+  .mini-p { font-size: 12px; color: rgba(244,241,234,0.82); line-height: 1.5; }
+
+  .row { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; padding: 10px 0; border-bottom: 1px solid rgba(244,241,234,0.08); font-size: 13px; }
+  .row:last-child { border-bottom: none; }
+  .mono { font-family: 'JetBrains Mono', monospace; font-size: 11px; color: var(--champagne); text-align: right; }
+
+  .notice-item { display: flex; gap: 10px; align-items: flex-start; margin-top: 10px; font-size: 12.5px; color: rgba(244,241,234,0.86); line-height: 1.5; }
+  .notice-num {
+    width: 22px; height: 22px; border: 1px solid var(--red); border-radius: 4px; color: var(--red);
+    font-family: 'JetBrains Mono', monospace; font-size: 11px; font-weight: 700;
+    display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+  }
+
+  .fee-box {
+    border: 1px solid var(--champagne); border-radius: 10px; padding: 16px; margin: 12px 0;
+    background: linear-gradient(135deg, rgba(24,18,20,0.9), rgba(11,11,14,0.95));
+  }
+  .fee-num { font-family: 'Space Grotesk', sans-serif; font-size: 36px; font-weight: 700; color: var(--bone); line-height: 1.05; margin-top: 4px; }
+
+  .btn {
+    display: flex; align-items: center; justify-content: center; gap: 8px; width: 100%;
+    text-align: center; text-decoration: none; font-family: 'Space Grotesk', sans-serif;
+    font-weight: 700; font-size: 13.5px; padding: 13px 14px; border-radius: 10px;
+    cursor: pointer; border: none; letter-spacing: 0.03em; transition: transform 0.14s ease;
+  }
+  .btn:hover { transform: translateY(-1px); }
+  .btn-red { background: var(--red); color: #fff; box-shadow: 0 8px 24px rgba(230,57,70,0.3); }
+  .btn-bone { background: var(--bone); color: #0B0B0C; }
+  .btn-ghost { background: rgba(244,241,234,0.06); border: 1px solid var(--border); color: var(--champagne); }
+  .btn-wa { background: linear-gradient(135deg, #25D366, #16A34A); color: #03150A; box-shadow: 0 10px 28px rgba(37,211,102,0.3); }
+
+  .socials { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; }
+  .soc-btn {
+    display: block; text-align: center; padding: 11px; border-radius: 10px; border: 1px solid var(--border);
+    background: var(--surface); color: var(--champagne); text-decoration: none;
+    font-family: 'JetBrains Mono', monospace; font-size: 10.5px; font-weight: 700;
+  }
+
+  .sticky-bar {
+    position: fixed; bottom: 0; left: 0; right: 0; z-index: 40;
+    background: rgba(8,8,10,0.94); backdrop-filter: blur(12px);
+    border-top: 1px solid var(--border); padding: 10px 14px;
+    display: flex; justify-content: center;
+  }
+  .sticky-inner { width: 100%; max-width: 500px; display: grid; grid-template-columns: 1.35fr 1fr; gap: 8px; }
+  footer { text-align: center; font-family: 'JetBrains Mono', monospace; font-size: 9.5px; color: rgba(217,195,169,0.42); padding-top: 6px; letter-spacing: 0.14em; }
+
+  @media (max-width: 420px) {
+    .grid-2 { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+  <div class="app">
+    <div class="topbar">
+      <img class="brand-logo" src="./assets/logo_opt.jpg" alt="KAIRO VEX" />
+      <span class="live-pill" id="syncBadge">● BOOKING 2027</span>
+    </div>
+
+    <div class="hero">
+      <img class="hero-img" src="./assets/portrait_cover.jpg" alt="KAIRO VEX" />
+      <div class="hero-scrim"></div>
+      <div class="hero-body">
+        <div class="kicker">● DOSSIER COMPLETO 24/7</div>
+        <h1 id="vName">KAIRO VEX</h1>
+        <div class="alias" id="vAlias">Demo Interactiva · Artista / DJ</div>
+        <div class="hero-meta" id="vRole">DJ · PRODUCER · CLUB &amp; URBANO CL · Santiago &amp; Regiones, Chile</div>
+        <div class="hero-actions">
+          <button class="btn btn-red" type="button" onclick="go('p2')">▶ ESCUCHAR SETS</button>
+          <a class="btn btn-ghost" href="./dossier.html">📄 VER DOSSIER (8 PÁGS)</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="tabs">
+      <button class="tab active" data-t="p1">INICIO</button>
+      <button class="tab" data-t="p2">SETS ▶</button>
+      <button class="tab" data-t="p3">RIDER</button>
+      <button class="tab" data-t="p4">BOOKING</button>
+    </div>
+
+    <!-- TAB 1: INICIO FULL -->
+    <section class="panel active" id="p1">
+      <div class="card card-accent">
+        <div class="kicker">● PRESENTACIÓN OFICIAL</div>
+        <div class="sec-title">BIENVENIDOS AL BOOK DE KAIRO VEX</div>
+        <div id="vBioWrap">
+          <p class="bio">Este es un perfil interactivo de muestra creado por BACKSTAGECL para que veas exactamente cómo se presenta tu carrera frente a productoras, discotecas y festivales.</p><p class="bio">KAIRO VEX combina estética editorial oscura, métricas reales actualizadas, reproductor de música en vivo y un Dossier de Booking de 8 páginas listo para cerrar fechas en un toque.</p><p class="bio">Cada cliente recibe su propio diseño a medida (paleta de color, tipografía, fotos, catálogo y condiciones de reserva) sin depender de nadie para compartirlo 24/7.</p>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="kicker">● PROPUESTA &amp; ADN SONORO</div>
+        <div class="sec-title">MÉTRICAS &amp; ADN SONORO</div>
+        <p class="bio">Toda la información clave de tu carrera ordenada en un solo lugar: oyentes mensuales, streams acumulados, sets destacados y trayectoria verificada.</p><p class="bio">Con el plan de Mantención Mensual, en BACKSTAGECL monitoreamos tus cuentas y actualizamos tus números todas las semanas para que tu web y presskit siempre reflejen tu peak real.</p>
+        <div style="margin-top:12px;">
+          <div class="stat-pill"><span style="color:var(--red);">▲</span> 480K+ STREAMS ACUMULADOS · SPOTIFY &amp; YOUTUBE</div><div class="stat-pill"><span style="color:var(--red);">▲</span> 18 FECHAS CERRADAS EN CLUBES Y REGIONES</div><div class="stat-pill"><span style="color:var(--red);">▲</span> MÉTRICAS ACTUALIZADAS SEMANALMENTE POR BACKSTAGECL</div>
+        </div>
+        <div class="mono" style="text-align:center;margin-top:14px;letter-spacing:0.1em;">CLUB SOUND · URBANO CHILENO · BOOKING 24/7</div>
+      </div>
+
+      <div class="socials">
+        <a class="soc-btn" target="_blank" rel="noopener" href="https://www.instagram.com/elpasaje.cl/">IG · @elpasaje.cl ↗</a>
+        <a class="soc-btn" target="_blank" rel="noopener" href="https://soundcloud.com/">SOUNDCLOUD ↗</a>
+        <a class="soc-btn" target="_blank" rel="noopener" href="https://www.youtube.com/">YOUTUBE ↗</a>
+        <a class="soc-btn" target="_blank" rel="noopener" href="https://www.tiktok.com/">TIKTOK ↗</a>
+      </div>
+    </section>
+
+    <!-- TAB 2: SETS CON REPRODUCTOR INTEGRADO EN VIVO -->
+    <section class="panel" id="p2">
+      <div class="player-shell" id="playerShell">
+        <div class="player-head">
+          <span class="kicker">● REPRODUCTOR EN VIVO</span>
+          <span class="mono" id="playerPlatform">SOUNDCLOUD</span>
+        </div>
+        <div class="player-now" id="playerNow">Toca ▶ en cualquier set para escucharlo aquí</div>
+        <div id="playerEmbedWrap"></div>
+      </div>
+
+      <div class="card">
+        <div class="kicker">● CATÁLOGO VERIFICADO (TOCA PARA ESCUCHAR)</div>
+        <div id="vSets"></div>
+      </div>
+    </section>
+
+    <!-- TAB 3: RIDER TÉCNICO & LOGÍSTICA COMPLETA -->
+    <section class="panel" id="p3">
+      <div class="card card-accent">
+        <div class="kicker">● RIDER TÉCNICO DE CABINA (OBLIGATORIO)</div>
+        <div id="vRider" style="margin-top:8px;"></div>
+      </div>
+
+      <div class="card">
+        <div class="kicker">● PROPUESTA DE VIAJE &amp; HOSPITALIDAD</div>
+        <div class="grid-2">
+          <div class="mini-card">
+            <div class="mini-h">■ VIÁTICO Y STAFF</div>
+            <div class="mini-p">Staff estándar: 2 personas (Artista + Acompañamiento). Viático diario en fechas de región.</div>
+          </div>
+          <div class="mini-card">
+            <div class="mini-h">■ TRANSPORTE</div>
+            <div class="mini-p">Traslado aéreo o terrestre ida y vuelta + transporte interno aeropuerto / hotel / recinto.</div>
+          </div>
+          <div class="mini-card">
+            <div class="mini-h">■ ESTADÍA</div>
+            <div class="mini-p">Hotel privado con check-in previo al show y desayuno incluido para fechas fuera de Santiago.</div>
+          </div>
+          <div class="mini-card">
+            <div class="mini-h">■ CAMERINO</div>
+            <div class="mini-p">Espacio seguro con espejo, iluminación, agua mineral, bebidas energéticas y hielo.</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card-alert">
+        <div class="kicker">● CONDICIONES OBLIGATORIAS DE PRODUCCIÓN</div>
+        <div class="notice-item"><span class="notice-num">1</span><span>Cabina estable, limpia y sin cables sueltos en el área de performance.</span></div><div class="notice-item"><span class="notice-num">2</span><span>Si el recinto no cuenta con el equipamiento solicitado, coordinar arriendo con 48h de anticipación.</span></div><div class="notice-item"><span class="notice-num">3</span><span>Todo requerimiento técnico debe confirmarse previo al evento.</span></div>
+      </div>
+    </section>
+
+    <!-- TAB 4: SHOW LIVE, TARIFA, CONDICIONES Y CONTACTO COMPLETO -->
+    <section class="panel" id="p4">
+      <div class="card card-accent">
+        <div class="kicker">● SHOW LIVE · SANTIAGO &amp; REGIONES · TEMPORADA 2027</div>
+        <div class="fee-box">
+          <div class="mono" style="text-align:left;">VALOR REFERENCIAL SHOW</div>
+          <div class="fee-num" id="vFee">$350.000</div>
+          <div class="mono" id="vFeeSub" style="text-align:left;margin-top:4px;">CLP (Ejemplo Referencial) · Consultar Regiones</div>
+        </div>
+        <p class="bio" style="margin-top:8px;font-size:12.5px;">Para agendar y bloquear fecha se requiere un abono obligatorio del 50% vía transferencia. El 50% restante se cancela el día del evento antes de subir a escenario. Confirmado el abono se envía kit promocional (logo PNG, fotos y visuales).</p>
+
+        <div style="margin-top:12px;">
+          <div class="row"><span>Duración</span><span class="mono" id="vDur">1 HORA SHOW EFECTIVO</span></div>
+          <div class="row"><span>Servicio</span><span class="mono">SHOW LIVE &amp; MEZCLA PROFESIONAL EN CABINA</span></div>
+          <div class="row"><span>Selección</span><span class="mono">GUARACHA · URBANO CHILENO · CLUB EDITS · REMIXES EXCLUSIVOS</span></div>
+          <div class="row"><span>Adicionales</span><span class="mono">SET EXTENDIDO 90 MIN / VISUALES CUSTOM (NEGOCIABLE)</span></div>
+          <div class="row"><span>Cobertura</span><span class="mono" id="vCity">Santiago &amp; Regiones, Chile</span></div>
+        </div>
+      </div>
+
+      <div class="card-alert">
+        <div class="kicker">● COMUNICADO OFICIAL PARA PRODUCTORAS</div>
+        <div class="notice-item"><span class="notice-num">1</span><span>Ante cancelación externa de la productora o incumplimiento logístico tras depositar el 50%, el abono se retiene como garantía de fecha bloqueada.</span></div><div class="notice-item"><span class="notice-num">2</span><span>El valor indicado corresponde a 1 hora de presentación efectiva.</span></div><div class="notice-item"><span class="notice-num">3</span><span>Traslados, estadía, viáticos y arriendo de mesa en regiones corren por cuenta de la productora contratante.</span></div>
+      </div>
+
+      <div class="card">
+        <div class="kicker">● DATOS DE CONTACTO DIRECTO</div>
+        <div class="row"><span>Booking</span><span class="mono">BACKSTAGECL · DEMO BOOKING</span></div>
+        <div class="row"><span>WhatsApp</span><span class="mono">+56 9 9498 8258</span></div>
+        <div class="row"><span>Instagram</span><span class="mono">@elpasaje.cl</span></div>
+      </div>
+    </section>
+
+    <footer>BOOKING DIGITAL 24/7 · KAIRO VEX</footer>
+  </div>
+
+  <div class="sticky-bar">
+    <div class="sticky-inner">
+      <a class="btn btn-wa" id="waLink" target="_blank" rel="noopener" href="https://wa.me/56994988258?text=Hola%20KAIRO%20VEX%2C%20vi%20tu%20Dossier%20Booking%202027%20y%20quiero%20consultar%20disponibilidad%20de%20fecha.">💬 RESERVAR WHATSAPP</a>
+      <a class="btn btn-bone" href="./dossier.html">📄 VER PRESSKIT</a>
+    </div>
+  </div>
+
+<script>
+  const DEFAULT_DATA = {"artistName":"KAIRO VEX","alias":"Demo Interactiva · Artista / DJ","roleLine":"DJ · PRODUCER · CLUB & URBANO CL","city":"Santiago & Regiones, Chile","feeAmount":"$350.000","feeSub":"CLP (Ejemplo Referencial) · Consultar Regiones","duration":"1 HORA SHOW EFECTIVO","whatsappDigits":"56994988258","sheetCsvUrl":"","coverThumb":"./assets/cover_thumb.jpg","sets":[{"title":"NOCTURNO SESSION VOL. 1 (DEMO AUDIO)","sub":"Set Club · Escucha el reproductor integrado aquí","url":"https://soundcloud.com/nocopyrightsounds/elektronomia-sky-high-ncs-release"},{"title":"AFTERHOURS EN SANTIAGO (DEMO)","sub":"Live Mix · 24:10 · Ejemplo de catálogo","url":"https://soundcloud.com/nocopyrightsounds/cartoon-on-on-feat-daniel-levi-ncs-release"},{"title":"MODO CABINA 2027 (DEMO)","sub":"Single & Club Edit · Ejemplo de lanzamiento","url":"https://soundcloud.com/nocopyrightsounds/janji-heroes-tonight-feat-johnning-ncs-release"}],"rider":["Equipamiento Pioneer DJ compatible: CDJ-3000 / CDJ-2000NXS2 / XDJ-XZ / XDJ-RX3","Mixer DJM-900NXS2 / DJM-A9 con monitoreo independiente en cabina","Micrófono inalámbrico Shure (para presentaciones vocales / animación)","Pantallas LED aptas para logo y visuales del artista"]};
+
+  let currentData = DEFAULT_DATA;
+  let activeSetIndex = -1;
+
+  function go(id) {
+    document.querySelectorAll('.tab').forEach((b) => b.classList.toggle('active', b.dataset.t === id));
+    document.querySelectorAll('.panel').forEach((p) => p.classList.toggle('active', p.id === id));
+    if (id === 'p2' && activeSetIndex === -1 && currentData.sets && currentData.sets.length) {
+      // Precargar el primer set reproducible (SoundCloud/Spotify/YouTube) sin autoplay brusco
+      const firstPlayable = currentData.sets.findIndex((s) => getEmbedInfo(s.url));
+      if (firstPlayable >= 0) loadTrackInPlayer(firstPlayable, false);
+    }
+  }
+  document.querySelectorAll('.tab').forEach((b) => b.addEventListener('click', () => go(b.dataset.t)));
+
+  // Detecta automáticamente SoundCloud, Spotify o YouTube y genera el reproductor embebido oficial
+  function getEmbedInfo(url) {
+    const u = String(url || '').trim();
+    if (/soundcloud\.com\//i.test(u)) {
+      return {
+        platform: 'SOUNDCLOUD',
+        height: 166,
+        src: (auto) =>
+          'https://w.soundcloud.com/player/?url=' +
+          encodeURIComponent(u) +
+          '&color=%23E63946&auto_play=' +
+          (auto ? 'true' : 'false') +
+          '&hide_related=true&show_comments=false&show_user=true&show_reposts=false&show_teaser=false&visual=false',
+      };
+    }
+    const spMatch = u.match(/open\.spotify\.com\/(track|album|playlist)\/([a-zA-Z0-9]+)/i);
+    if (spMatch) {
+      return {
+        platform: 'SPOTIFY',
+        height: 152,
+        src: () => 'https://open.spotify.com/embed/' + spMatch[1] + '/' + spMatch[2] + '?utm_source=generator&theme=0',
+      };
+    }
+    const ytMatch = u.match(/(?:youtube\.com\/watch\?v=|youtu\.be\/)([a-zA-Z0-9_-]{11})/i);
+    if (ytMatch) {
+      return {
+        platform: 'YOUTUBE',
+        height: 220,
+        src: (auto) => 'https://www.youtube.com/embed/' + ytMatch[1] + '?rel=0' + (auto ? '&autoplay=1' : ''),
+      };
+    }
+    return null;
+  }
+
+  function loadTrackInPlayer(idx, autoPlay) {
+    const s = currentData.sets[idx];
+    if (!s) return;
+    const info = getEmbedInfo(s.url);
+    if (!info) {
+      window.open(s.url, '_blank', 'noopener');
+      return;
+    }
+    activeSetIndex = idx;
+    document.getElementById('playerPlatform').textContent = info.platform;
+    document.getElementById('playerNow').textContent = '▶ ' + s.title;
+    document.getElementById('playerEmbedWrap').innerHTML =
+      '<iframe class="player-frame" height="' +
+      info.height +
+      '" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy" src="' +
+      info.src(autoPlay) +
+      '"></iframe>';
+    document.querySelectorAll('.set-card').forEach((el, i) => el.classList.toggle('playing', i === idx));
+  }
+
+  function renderData(d) {
+    currentData = d;
+    document.getElementById('vName').textContent = d.artistName;
+    document.getElementById('vAlias').textContent = d.alias;
+    document.getElementById('vRole').textContent = d.roleLine + ' · ' + d.city;
+    if (d.bio1) document.getElementById('vBioWrap').innerHTML = '<p class="bio">' + d.bio1 + '</p>';
+    document.getElementById('vFee').textContent = d.feeAmount;
+    document.getElementById('vFeeSub').textContent = d.feeSub;
+    document.getElementById('vDur').textContent = d.duration;
+    document.getElementById('vCity').textContent = d.city;
+    const digits = String(d.whatsappDigits || '').replace(/\D/g, '');
+    if (digits) {
+      document.getElementById('waLink').href = 'https://wa.me/' + digits + '?text=' + encodeURIComponent('Hola ' + d.artistName + ', vi tu Web Booking y quiero consultar disponibilidad de fecha.');
+    }
+    document.getElementById('vSets').innerHTML = (d.sets || [])
+      .map((s, i) => {
+        const playable = !!getEmbedInfo(s.url);
+        return (
+          '<div class="set-card" onclick="loadTrackInPlayer(' + i + ', true)">' +
+          '<div class="set-left"><img class="set-thumb" src="' + d.coverThumb + '" alt="" />' +
+          '<div style="min-width:0;"><div class="set-title">' + s.title + '</div><div class="set-sub">' + s.sub + '</div></div></div>' +
+          '<div class="set-actions">' +
+          (playable ? '<button type="button" class="play-pill">▶ OÍR</button>' : '') +
+          '<a class="ext-pill" target="_blank" rel="noopener" href="' + s.url + '" onclick="event.stopPropagation()">↗</a>' +
+          '</div></div>'
+        );
+      })
+      .join('');
+    document.getElementById('vRider').innerHTML = (d.rider || [])
+      .map((r) => '<div class="row"><span>▸ ' + r + '</span></div>')
+      .join('');
+  }
+
+  function parseCsvKV(csvText) {
+    const lines = csvText.split(/\r?\n/).filter(Boolean);
+    const map = {};
+    for (let i = 1; i < lines.length; i++) {
+      const idx = lines[i].indexOf(',');
+      if (idx === -1) continue;
+      const k = lines[i].slice(0, idx).trim().replace(/^"|"$/g, '');
+      const v = lines[i].slice(idx + 1).trim().replace(/^"|"$/g, '').replace(/""/g, '"');
+      if (k) map[k] = v;
+    }
+    return map;
+  }
+
+  async function syncFromGoogleSheet(url) {
+    try {
+      const res = await fetch(url, { cache: 'no-store' });
+      if (!res.ok) return;
+      const kv = parseCsvKV(await res.text());
+      const merged = { ...DEFAULT_DATA };
+      ['artistName', 'alias', 'roleLine', 'city', 'bio1', 'feeAmount', 'feeSub', 'duration', 'whatsappDigits'].forEach((k) => {
+        if (kv[k]) merged[k] = kv[k];
+      });
+      const sheetSets = [];
+      for (let i = 1; i <= 10; i++) {
+        if (kv['set' + i + '_title']) {
+          sheetSets.push({ title: kv['set' + i + '_title'], sub: kv['set' + i + '_sub'] || '', url: kv['set' + i + '_url'] || '#' });
+        }
+      }
+      if (sheetSets.length) merged.sets = sheetSets;
+      const sheetRider = [];
+      for (let i = 1; i <= 8; i++) {
+        if (kv['rider' + i]) sheetRider.push(kv['rider' + i]);
+      }
+      if (sheetRider.length) merged.rider = sheetRider;
+      renderData(merged);
+      document.getElementById('syncBadge').textContent = '● LIVE SHEET';
+    } catch {}
+  }
+
+  renderData(DEFAULT_DATA);
+  const qsSheet = new URLSearchParams(location.search).get('sheet');
+  const activeSheet = qsSheet || DEFAULT_DATA.sheetCsvUrl;
+  if (activeSheet) syncFromGoogleSheet(activeSheet);
+</script>
+</body>
+</html>
